@@ -61,6 +61,36 @@ test('home mode', () => {
   assert.ok(!html.includes('https://appsbyluke.com'));
 });
 
+test('without utm the output is exactly the v1.0.0 output', () => {
+  const v100 =
+    '<link rel="stylesheet" href="/abl-footer/font.css"><abl-footer><template shadowrootmode="open"><link rel="stylesheet" href="/abl-footer/footer.css"><footer class="foot"><a class="made" href="https://appsbyluke.com"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.95 6 18.55 6 18.55 22.4 28.25 22.4 28.25 26 14.95 26 14.95 13.5 7.95 26 3.75 26Z"/></svg>Made by AppsByLuke</a><ul class="links"><li><a href="/privacy">Privacy</a></li></ul><small class="copy">© 2026 Acme</small></footer></template></abl-footer>';
+  const options = { product: 'Acme', links: { privacy: '/privacy' }, year: 2026 };
+  for (const utm of [undefined, {}, { source: '' }, { campaign: 'launch' }]) {
+    assert.equal(renderFooter({ ...options, utm }), v100);
+  }
+});
+
+test('utm tags the one brand link', () => {
+  const html = renderFooter({ product: 'X', utm: { source: 'acme' } });
+  assert.ok(
+    html.includes('href="https://appsbyluke.com?utm_source=acme&amp;utm_medium=crosslink&amp;utm_campaign=footer"'),
+  );
+  assert.equal(html.match(/appsbyluke\.com/g).length, 1);
+  assert.equal(html.match(/<a /g).length, 1);
+  assert.ok(html.includes('</svg>Made by AppsByLuke</a>'));
+});
+
+test('utm values are encoded and the campaign can be set', () => {
+  const html = renderFooter({ product: 'X', utm: { source: 'a&b"<', campaign: 'spring sale' } });
+  assert.ok(html.includes('utm_source=a%26b%22%3C&amp;utm_medium=crosslink&amp;utm_campaign=spring+sale"'));
+});
+
+test('utm leaves the home link alone', () => {
+  const html = renderFooter({ product: 'AppsByLuke', home: true, utm: { source: 'x' } });
+  assert.ok(html.includes('<a class="made" href="/">'));
+  assert.ok(!html.includes('utm_'));
+});
+
 test('year defaults to the current year', () => {
   assert.ok(renderFooter({ product: 'X' }).includes(`© ${new Date().getFullYear()} X`));
   assert.ok(renderFooter({ product: 'X', year: 2030 }).includes('© 2030 X'));

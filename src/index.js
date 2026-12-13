@@ -32,6 +32,7 @@ function esc(value) {
  * @param {boolean} [options.home]
  * @param {{ privacy?: string, terms?: string, refund?: string, contact?: string, status?: string }} [options.labels]
  * @param {string} [options.assetBase]
+ * @param {{ source?: string, campaign?: string }} [options.utm]
  * @returns {string}
  */
 export function renderFooter({
@@ -41,6 +42,7 @@ export function renderFooter({
   home = false,
   labels = {},
   assetBase = '/abl-footer',
+  utm = {},
 } = /** @type {any} */ ({})) {
   if (typeof product !== 'string' || product.trim() === '') {
     throw new Error('renderFooter: product is required');
@@ -49,9 +51,12 @@ export function renderFooter({
   const items = SLOT_ORDER.filter((key) => links[key])
     .map((key) => `<li><a href="${esc(links[key])}">${esc(labels[key] ?? DEFAULT_LABELS[key])}</a></li>`)
     .join('');
+  const query = utm.source
+    ? `?${new URLSearchParams({ utm_source: utm.source, utm_medium: 'crosslink', utm_campaign: utm.campaign || 'footer' })}`
+    : '';
   const brand = home
     ? `<a class="made" href="/">${MARK}AppsByLuke</a>`
-    : `<a class="made" href="https://appsbyluke.com">${MARK}Made by AppsByLuke</a>`;
+    : `<a class="made" href="https://appsbyluke.com${esc(query)}">${MARK}Made by AppsByLuke</a>`;
   return (
     `<link rel="stylesheet" href="${base}/font.css">` +
     `<abl-footer><template shadowrootmode="open"><link rel="stylesheet" href="${base}/footer.css">` +

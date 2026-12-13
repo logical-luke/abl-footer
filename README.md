@@ -5,7 +5,7 @@ The shared AppsByLuke product footer, rendered as a custom element with Declarat
 ## Install
 
 ```sh
-npm install github:logical-luke/abl-footer#v1.0.0
+npm install github:logical-luke/abl-footer#v1.1.0
 ```
 
 ## API
@@ -20,10 +20,13 @@ renderFooter({
   home: false,                     // true on appsbyluke.com: "AppsByLuke" linking to /
   labels: { privacy: 'Prywatność' },
   assetBase: '/abl-footer',        // where font.css and footer.css are served
+  utm: { source: 'acme' },         // optional, tags the brand link
 });
 ```
 
 It returns a string. Only the given links render, always in the order privacy, terms, refund, contact, status. Every value is HTML-escaped.
+
+With `utm.source` set, the brand link becomes `https://appsbyluke.com?utm_source=<source>&utm_medium=crosslink&utm_campaign=<campaign>`, where `utm.campaign` defaults to `footer`. Without a source the link stays untagged, and with `home` it always points to `/`. The `abl-footer html` command does not take these values.
 
 Copy the stylesheet and font into your public directory at build time:
 
