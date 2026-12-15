@@ -1,6 +1,6 @@
 {
   "name": "abl-footer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "The shared AppsByLuke product footer as a Declarative Shadow DOM custom element.",
   "type": "module",
   "license": "MIT",
