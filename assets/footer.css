@@ -64,6 +64,12 @@
   font-weight: 600;
 }
 
+.made a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .foot .made {
   color: var(--_ink);
 }

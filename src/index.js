@@ -51,12 +51,14 @@ export function renderFooter({
   const items = SLOT_ORDER.filter((key) => links[key])
     .map((key) => `<li><a href="${esc(links[key])}">${esc(labels[key] ?? DEFAULT_LABELS[key])}</a></li>`)
     .join('');
-  const query = utm.source
+  const query = utm?.source
     ? `?${new URLSearchParams({ utm_source: utm.source, utm_medium: 'crosslink', utm_campaign: utm.campaign || 'footer' })}`
     : '';
   const brand = home
     ? `<a class="made" href="/">${MARK}AppsByLuke</a>`
-    : `<a class="made" href="https://appsbyluke.com${esc(query)}">${MARK}Made by AppsByLuke</a>`;
+    : query
+      ? `<span class="made">Made by <a href="https://appsbyluke.com${esc(query)}">${MARK}AppsByLuke</a></span>`
+      : `<a class="made" href="https://appsbyluke.com">${MARK}Made by AppsByLuke</a>`;
   return (
     `<link rel="stylesheet" href="${base}/font.css">` +
     `<abl-footer><template shadowrootmode="open"><link rel="stylesheet" href="${base}/footer.css">` +

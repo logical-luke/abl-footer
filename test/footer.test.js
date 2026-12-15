@@ -65,7 +65,7 @@ test('without utm the output is exactly the v1.0.0 output', () => {
   const v100 =
     '<link rel="stylesheet" href="/abl-footer/font.css"><abl-footer><template shadowrootmode="open"><link rel="stylesheet" href="/abl-footer/footer.css"><footer class="foot"><a class="made" href="https://appsbyluke.com"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.95 6 18.55 6 18.55 22.4 28.25 22.4 28.25 26 14.95 26 14.95 13.5 7.95 26 3.75 26Z"/></svg>Made by AppsByLuke</a><ul class="links"><li><a href="/privacy">Privacy</a></li></ul><small class="copy">© 2026 Acme</small></footer></template></abl-footer>';
   const options = { product: 'Acme', links: { privacy: '/privacy' }, year: 2026 };
-  for (const utm of [undefined, {}, { source: '' }, { campaign: 'launch' }]) {
+  for (const utm of [undefined, null, {}, { source: '' }, { campaign: 'launch' }]) {
     assert.equal(renderFooter({ ...options, utm }), v100);
   }
 });
@@ -77,7 +77,8 @@ test('utm tags the one brand link', () => {
   );
   assert.equal(html.match(/appsbyluke\.com/g).length, 1);
   assert.equal(html.match(/<a /g).length, 1);
-  assert.ok(html.includes('</svg>Made by AppsByLuke</a>'));
+  assert.ok(html.includes('Made by <a href="https://appsbyluke.com?'));
+  assert.ok(html.includes('</svg>AppsByLuke</a></span>'));
 });
 
 test('utm values are encoded and the campaign can be set', () => {

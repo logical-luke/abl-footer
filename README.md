@@ -26,7 +26,7 @@ renderFooter({
 
 It returns a string. Only the given links render, always in the order privacy, terms, refund, contact, status. Every value is HTML-escaped.
 
-With `utm.source` set, the brand link becomes `https://appsbyluke.com?utm_source=<source>&utm_medium=crosslink&utm_campaign=<campaign>`, where `utm.campaign` defaults to `footer`. Without a source the link stays untagged, and with `home` it always points to `/`. The `abl-footer html` command does not take these values.
+With `utm.source` set, the brand link becomes `https://appsbyluke.com?utm_source=<source>&utm_medium=crosslink&utm_campaign=<campaign>`, where `utm.campaign` defaults to `footer`. The tagged link keeps the visible "Made by AppsByLuke" line, with "Made by" outside the anchor and "AppsByLuke" as the link text. Without a source, or with `utm` unset or `null`, the footer renders as in v1.0.0, and with `home` it always points to `/`. The `abl-footer html` command does not take these values.
 
 Copy the stylesheet and font into your public directory at build time:
 
