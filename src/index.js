@@ -32,7 +32,7 @@ function esc(value) {
  * @param {boolean} [options.home]
  * @param {{ privacy?: string, terms?: string, refund?: string, contact?: string, status?: string }} [options.labels]
  * @param {string} [options.assetBase]
- * @param {{ source?: string, campaign?: string }} [options.utm]
+ * @param {{ source?: string, campaign?: string } | null} [options.utm]
  * @returns {string}
  */
 export function renderFooter({
@@ -57,7 +57,7 @@ export function renderFooter({
   const brand = home
     ? `<a class="made" href="/">${MARK}AppsByLuke</a>`
     : query
-      ? `<span class="made">Made by <a href="https://appsbyluke.com${esc(query)}">${MARK}AppsByLuke</a></span>`
+      ? `<span class="made">${MARK}<span>Made by <a href="https://appsbyluke.com${esc(query)}">AppsByLuke</a></span></span>`
       : `<a class="made" href="https://appsbyluke.com">${MARK}Made by AppsByLuke</a>`;
   return (
     `<link rel="stylesheet" href="${base}/font.css">` +

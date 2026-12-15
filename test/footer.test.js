@@ -77,8 +77,8 @@ test('utm tags the one brand link', () => {
   );
   assert.equal(html.match(/appsbyluke\.com/g).length, 1);
   assert.equal(html.match(/<a /g).length, 1);
-  assert.ok(html.includes('Made by <a href="https://appsbyluke.com?'));
-  assert.ok(html.includes('</svg>AppsByLuke</a></span>'));
+  assert.ok(html.includes('</svg><span>Made by <a href="https://appsbyluke.com?'));
+  assert.ok(html.includes('>AppsByLuke</a></span></span>'));
 });
 
 test('utm values are encoded and the campaign can be set', () => {
