@@ -44,6 +44,17 @@ pipeline {
                     def target = statusTarget()
                     report(target, 'PENDING', 'Running on abl-ci')
                     try {
+                        sh '''{
+                            echo "tested_commit=$(git rev-parse HEAD)"
+                            echo "tested_tree=$(git rev-parse 'HEAD^{tree}')"
+                            echo "tested_parents=$(git log -1 --format=%P)"
+                            echo "change_id=${CHANGE_ID:-}"
+                            echo "change_target=${CHANGE_TARGET:-}"
+                            echo "build=$BUILD_TAG $BUILD_URL"
+                            echo "status_context=CI"
+                            echo "status_app=appsbyluke-ci (abl-ci-github)"
+                        } > ci-build-record.txt'''
+                        archiveArtifacts artifacts: 'ci-build-record.txt'
                         sh 'docker run --rm --init --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$WORKSPACE:/work:ro" -w /work node:22 npm test'
                     } catch (err) {
                         report(target, 'FAILURE', 'Failed, see the build log')
