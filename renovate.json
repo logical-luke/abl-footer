@@ -1,13 +1,109 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>logical-luke/work-system//renovate/default"
+    ":ignoreModulesAndTests",
+    ":semanticCommitsDisabled",
+    "replacements:all",
+    "workarounds:all"
   ],
+  "timezone": "Europe/Warsaw",
+  "schedule": [
+    "* 0-6 * * 6"
+  ],
+  "commitMessagePrefix": "⬆️ chore(deps):",
+  "labels": [
+    "dependencies"
+  ],
+  "dependencyDashboard": {
+    "enabled": true,
+    "labels": [
+      "dependencies",
+      "factory:skip"
+    ]
+  },
+  "prConcurrentLimit": 3,
+  "branchConcurrentLimit": 3,
+  "prHourlyLimit": 2,
+  "rebaseWhen": "conflicted",
+  "rangeStrategy": "update-lockfile",
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "automerge": false,
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "groupName": "security fixes",
+    "labels": [
+      "dependencies",
+      "security",
+      "deps:review"
+    ],
+    "dependencyDashboardApproval": false,
+    "separateMajorMinor": false,
+    "separateMinorPatch": false,
+    "group": {
+      "branchTopic": "{{{groupSlug}}}"
+    }
+  },
+  "lockFileMaintenance": {
+    "enabled": false
+  },
   "constraints": {
     "node": "^22.0.0",
     "npm": "^11.0.0"
   },
   "packageRules": [
+    {
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["patch"],
+      "groupName": "image patches",
+      "labels": ["dependencies", "deps:routine"]
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["minor"],
+      "labels": ["dependencies", "deps:review"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchCurrentVersion": "<1.0.0",
+      "matchUpdateTypes": ["minor"],
+      "matchManagers": ["npm", "composer"],
+      "groupName": null,
+      "labels": ["dependencies", "deps:review"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "mysql",
+        "postgres",
+        "redis",
+        "rabbitmq",
+        "traefik",
+        "dunglas/mercure",
+        "nginx",
+        "chromadb/chroma"
+      ],
+      "groupName": null,
+      "labels": ["dependencies", "deps:review"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchDepNames": ["php", "node"],
+      "matchUpdateTypes": ["major", "minor"],
+      "groupName": null,
+      "labels": ["dependencies", "deps:review"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true,
+      "labels": ["dependencies", "deps:review"]
+    },
+    {
+      "matchPackageNames": ["abl-legal", "abl-footer", "logical-luke/**"],
+      "enabled": false
+    },
     {
       "matchManagers": [
         "npm"
