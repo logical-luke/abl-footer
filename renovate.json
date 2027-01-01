@@ -15,11 +15,7 @@
     "dependencies"
   ],
   "dependencyDashboard": {
-    "enabled": true,
-    "labels": [
-      "dependencies",
-      "factory:skip"
-    ]
+    "enabled": false
   },
   "prConcurrentLimit": 3,
   "branchConcurrentLimit": 3,
@@ -37,12 +33,12 @@
       "security",
       "deps:review"
     ],
-    "dependencyDashboardApproval": false,
     "separateMajorMinor": false,
     "separateMinorPatch": false,
     "group": {
       "branchTopic": "{{{groupSlug}}}"
-    }
+    },
+    "schedule": []
   },
   "lockFileMaintenance": {
     "enabled": false
@@ -62,7 +58,7 @@
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["minor"],
       "labels": ["dependencies", "deps:review"],
-      "dependencyDashboardApproval": true
+      "schedule": ["* 0-6 15 * *"]
     },
     {
       "matchCurrentVersion": "<1.0.0",
@@ -70,7 +66,7 @@
       "matchManagers": ["npm", "composer"],
       "groupName": null,
       "labels": ["dependencies", "deps:review"],
-      "dependencyDashboardApproval": true
+      "schedule": ["* 0-6 15 * *"]
     },
     {
       "matchDatasources": ["docker"],
@@ -86,18 +82,18 @@
       ],
       "groupName": null,
       "labels": ["dependencies", "deps:review"],
-      "dependencyDashboardApproval": true
+      "schedule": ["* 0-6 15 * *"]
     },
     {
       "matchDepNames": ["php", "node"],
       "matchUpdateTypes": ["major", "minor"],
       "groupName": null,
       "labels": ["dependencies", "deps:review"],
-      "dependencyDashboardApproval": true
+      "schedule": ["* 0-6 15 * *"]
     },
     {
       "matchUpdateTypes": ["major"],
-      "dependencyDashboardApproval": true,
+      "schedule": ["* 0-6 15 * *"],
       "labels": ["dependencies", "deps:review"]
     },
     {
